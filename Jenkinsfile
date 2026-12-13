@@ -10,16 +10,16 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t flask-mlops-app:latest .'
+                sh 'sudo docker build -t flask-mlops-app:latest .'
             }
         }
 
         stage('Deploy Container') {
             steps {
                 sh '''
-                docker stop flask-mlops-container || true
-                docker rm flask-mlops-container || true
-                docker run -d --name flask-mlops-container -p 5000:5000 flask-mlops-app:latest
+                sudo docker stop flask-mlops-container || true
+                sudo docker rm flask-mlops-container || true
+                sudo docker run -d --name flask-mlops-container -p 5000:5000 flask-mlops-app:latest
                 '''
             }
         }
